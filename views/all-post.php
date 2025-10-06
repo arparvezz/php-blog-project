@@ -2,8 +2,10 @@
 require("db.php");
 
 
+
 $q = "SELECT * FROM blogs";
 $res = mysqli_query($conn,$q);
+
 
 
 
@@ -30,7 +32,7 @@ $res = mysqli_query($conn,$q);
                 <img class="img-thumbnail" src="img/<?php echo $row["thumbnail"];?>" alt="">
             </td>
             <td scope="col" width="25%">
-                <a class="btn btn-info" href="/dashboard.php?page=edit-post&id=<?php echo $row["id"]; ?>">Edit Post</a> | <a class="btn btn-danger" href="/dashboard.php?page=delete-post&id=<?php echo $row["id"]; ?>">Delete Post</a>
+                <a class="btn btn-info" href="/blog/dashboard.php?page=edit-post&id=<?php echo $row["id"]; ?>">Edit Post</a> | <a class="btn btn-danger" href="/blog/dashboard.php?type=delete-post&id=<?php echo $row["id"]; ?>">Delete Post</a>
             </td>
         </tr>
         <?php }; ?>

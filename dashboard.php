@@ -1,20 +1,12 @@
 <?php
 require("db.php");
-if($_SERVER["REQUEST_METHOD"] == "POST" && $_POST["post-type"] == "add-new-post"){
-  $title = $_POST["title"];
-  $description = $_POST["description"];
-  $thumbSrc = $_FILES["thumbnail"]["tmp_name"];
-  $thumbName = $_FILES["thumbnail"]["name"];
-  $targetFolder = "C:\\xampp\htdocs\\blog\\img\\" . $thumbName;
+require("functions.php");
 
-  if($title != "" && $description != ""){
-    $q = "INSERT INTO blogs(`title`,`description`,`thumbnail`) VALUES('$title','$description','$thumbName')";
-    mysqli_query($conn,$q);
-    move_uploaded_file($thumbSrc, $targetFolder);
-    echo "Post added";
-  }
+
+if(isset($_GET["type"]) && $_GET["type"] == "delete-post"){
+  $postId = $_GET["id"];
+  deletePost($postId);
 }
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -67,6 +59,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST" && $_POST["post-type"] == "add-new-post"
             include("./views/all-post.php"); 
           }else if(isset($_GET["page"]) && $_GET["page"] == "add-post"){
             include("./views/add-post.php"); 
+          }else if(isset($_GET["page"]) && $_GET["page"] == "edit-post"){
+            include("./views/edit-post.php"); 
           }
           ?>
           

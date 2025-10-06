@@ -1,10 +1,15 @@
 <?php
+session_start();
+$_SESSION["user"] = "visitor";
 require("db.php");
+require("functions.php");
 
 
+
+
+// Database query
 $q = "SELECT * FROM blogs";
 $res = mysqli_query($conn,$q);
-
 
 
 ?>
@@ -24,35 +29,7 @@ $res = mysqli_query($conn,$q);
   </head>
   <body>
     <div class="container">
-      <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="#">Navbar</a>
-          <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNav"
-            aria-controls="navbarNav"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="ms-auto navbar-nav">
-              <li class="nav-item">
-                <a class="nav-link" href="/">Home</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">All Blogs</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">Login</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </nav>
+      <?php include("./views/nav-bar.php"); ?>
     </div>
     <main>
       <div class="container mt-5">
@@ -61,13 +38,13 @@ $res = mysqli_query($conn,$q);
 
         <?php while($row = mysqli_fetch_assoc($res)){; ?>
             <div class="card" style="width: 18rem">
-              <img src="img/<?php echo $row["thumbnail"]; ?>" class="card-img-top" alt="..." />
+              <img src="img/<?php echo $row["thumbnail"]; ?>" class="card-img-top"  />
               <div class="card-body">
                 <h5 class="card-title"><?php echo $row["title"]; ?></h5>
                 <p class="card-text">
-                  <?php echo $row["description"]; ?>
+                  <?php echo truncateSentences($row["description"], 20); ?>
                 </p>
-                <a href="#" class="btn btn-primary">View Full Post</a>
+                <a href="/blog/single-post.php?post-id=<?php echo $row["id"]; ?>" class="btn btn-primary">View Full Post</a>
               </div>
             </div>
         <?php }; ?>

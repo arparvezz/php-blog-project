@@ -18,6 +18,23 @@ if($_SERVER["REQUEST_METHOD"] == "POST" && $_POST["post-type"] == "add-new-post"
 }
 
 
+// Edit post
+if($_SERVER["REQUEST_METHOD"] == "POST" && $_POST["post-type"] == "edit-post"){
+  $title = $_POST["title"];
+  $description = $_POST["description"];
+  $id = $_GET["id"];
+  $thumbSrc = $_FILES["thumbnail"]["tmp_name"];
+  $thumbName = $_FILES["thumbnail"]["name"];
+  $targetFolder = "C:\\xampp\htdocs\\blog\\img\\" . $thumbName;
+
+  if($title != "" && $description != ""){
+    $q = "UPDATE blogs SET title = '$title', description = '$description', thumbnail='$thumbName' WHERE id = '$id'";
+    mysqli_query($conn,$q);
+    move_uploaded_file($thumbSrc, $targetFolder);
+    echo "Post Updated";
+  }
+}
+
 // truncate long sentences to short
 function truncateSentences($str,$count){
     $strArr = explode(" ", $str);

@@ -18,11 +18,7 @@
             <a class="nav-link" href="/blog/index.php">Home</a>
             </li>
             <li class="nav-item">
-            <?php if($_SESSION["user"] == "visitor"): ?>
-                <a class="nav-link" href="#">Login</a>
-            <?php elseif($_SESSION["user"] == "admin"): ?>
                 <a class="nav-link" href="/blog/dashboard.php">Dashboard</a>
-            <?php endif; ?>
             </li>
         </ul>
         </div>

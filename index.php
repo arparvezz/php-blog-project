@@ -1,6 +1,7 @@
 <?php
 session_start();
 $_SESSION["user"] = "visitor";
+
 require("db.php");
 require("functions.php");
 
@@ -38,7 +39,11 @@ $res = mysqli_query($conn,$q);
 
         <?php while($row = mysqli_fetch_assoc($res)){; ?>
             <div class="card" style="width: 18rem">
+              <?php if ($row["thumbnail"] != ""){; ?>
               <img src="img/<?php echo $row["thumbnail"]; ?>" class="card-img-top"  />
+              <?php }else { ; ?>
+                <img src="https://placehold.co/600x400" class="card-img-top"  />
+              <?php } ; ?>
               <div class="card-body">
                 <h5 class="card-title"><?php echo $row["title"]; ?></h5>
                 <p class="card-text">

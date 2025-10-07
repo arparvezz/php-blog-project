@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 require("db.php");
 
 // add new post
@@ -50,4 +52,16 @@ function deletePost($postId){
     $res = mysqli_query($conn,$q);
 
     header("location: /blog/index.php");
+}
+
+
+// Admin login form
+if($_SERVER["REQUEST_METHOD"] == "POST" && $_POST["post-type"] == "admin-login"){
+  $username = $_POST["username"];
+  $password = $_POST["password"];
+
+  if($username != "" && $password != ""){
+   $_SESSION["user"] = "admin";
+   header("location: /blog/dashboard.php");
+  }
 }

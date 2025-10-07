@@ -1,4 +1,9 @@
 <?php
+session_start();
+
+if($_SESSION["user"] == "visitor"){
+  header("location: login.php");
+}
 require("db.php");
 require("functions.php");
 

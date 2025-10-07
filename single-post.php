@@ -28,7 +28,11 @@ if(isset($_GET["post-id"])){
         <?php include("./views/nav-bar.php"); ?>
         <?php while($row = mysqli_fetch_assoc($res)){; ?>
         <div class="featured-image">
-            <img src="img/<?php echo $row["thumbnail"];?>" class="img-thumbnail">
+          <?php if ($row["thumbnail"] != ""){; ?>
+              <img src="img/<?php echo $row["thumbnail"]; ?>" class="img-thumbnail"  />
+              <?php }else { ; ?>
+                <img src="https://placehold.co/600x400" class="img-thumbnail"  />
+              <?php } ; ?>
         </div>
         <div class="blog-content">
             <h3><?php echo $row["title"]; ?></h3>
